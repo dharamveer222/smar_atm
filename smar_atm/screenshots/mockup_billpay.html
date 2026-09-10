@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill Payment | Smart ATM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+<div class="main-container">
+    <div class="page-header fade-in">
+        <a href="#" class="back-btn">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </a>
+        <div>
+            <h1>Bill Payment</h1>
+            <p class="text-muted">Available Balance: ₹50,000.00</p>
+        </div>
+    </div>
+    <div class="glass-card-static fade-in fade-in-delay-1">
+        <form id="bill-form">
+            <h3 class="mb-sm">Select Bill Type</h3>
+            <div class="bill-grid">
+                <label class="bill-card selected" id="bill-electricity" data-bill-type="electricity">
+                    <input type="radio" name="bill_type" value="electricity" checked style="display:none;">
+                    <div class="bill-icon">
+                        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    </div>
+                    <span>Electricity</span>
+                </label>
+                <label class="bill-card" id="bill-mobile" data-bill-type="mobile">
+                    <input type="radio" name="bill_type" value="mobile" style="display:none;">
+                    <div class="bill-icon">
+                        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                    </div>
+                    <span>Mobile</span>
+                </label>
+                <label class="bill-card" id="bill-water" data-bill-type="water">
+                    <input type="radio" name="bill_type" value="water" style="display:none;">
+                    <div class="bill-icon">
+                        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                    </div>
+                    <span>Water</span>
+                </label>
+            </div>
+
+            <!-- Electricity Details (visible) -->
+            <div class="bill-detail-section" id="details-electricity">
+                <h4 class="mb-xs" style="font-size: 15px; font-weight: 500;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2" style="vertical-align: -2px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    Electricity Details
+                </h4>
+                <div class="form-group">
+                    <label class="form-label" for="elec-consumer">Consumer Number</label>
+                    <input type="text" name="consumer_number" id="elec-consumer" class="form-input" placeholder="Enter consumer number" value="MSED-2024-89012">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="elec-provider">Distribution Company</label>
+                    <select name="provider" id="elec-provider" class="form-select">
+                        <option value="">-- Select Distribution --</option>
+                        <option value="TATA Power" selected>TATA Power</option>
+                        <option value="Adani Electricity">Adani Electricity</option>
+                        <option value="BSES Rajdhani">BSES Rajdhani</option>
+                        <option value="MSEDCL">MSEDCL</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="bill-amount">Amount (₹)</label>
+                <input type="number" name="amount" id="bill-amount" class="form-input" placeholder="Enter bill amount" value="1500">
+            </div>
+
+            <button type="button" class="btn btn-primary btn-lg btn-block" id="bill-submit-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                Pay Bill
+            </button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

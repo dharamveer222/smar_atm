@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="main-container">
+    <!-- Page Header -->
+    <div class="page-header fade-in">
+        <a href="{{ url_for('dashboard') }}" class="back-btn">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </a>
+        <div>
+            <h1>Bill Payment</h1>
+            <p class="text-muted">Available Balance: ₹{{ user.balance|format_currency }}</p>
+        </div>
+    </div>
+
+    {% if success %}
+        <!-- Success Screen -->
+        <div class="glass-card-static fade-in">
+            <div class="success-screen">
+                <div class="success-icon">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <h2>Payment Successful!</h2>
+                <p class="mt-xs">{{ success.type|capitalize }} bill of <strong>₹{{ success.amount|format_currency }}</strong> has been paid.</p>
+                <div class="receipt-summary mt-sm">
+                    <div class="receipt-row">
+                        <span>Provider</span>
+                        <strong>{{ success.provider }}</strong>
+                    </div>
+                    <div class="receipt-row">
+                        <span>{{ 'Mobile Number' if success.type == 'mobile' else 'Consumer Number' }}</span>
+                        <strong>{{ success.ref_number }}</strong>
+                    </div>
+                    <div class="receipt-row">
+                        <span>Amount Paid</span>
+                        <strong>₹{{ success.amount|format_currency }}</strong>
+                    </div>
+                    <div class="receipt-row">
+                        <span>Remaining Balance</span>
+                        <strong>₹{{ user.balance|format_currency }}</strong>
+                    </div>
+                </div>
+                <div class="mt-md" style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                    <a href="{{ url_for('bill_payment') }}" class="btn btn-primary">Pay Another Bill</a>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-ghost">Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <!-- Bill Payment Form -->
+        <div class="glass-card-static fade-in fade-in-delay-1">
+            {% if error %}
+                <div class="alert alert-danger">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('bill_payment') }}" id="bill-form">
+                <h3 class="mb-sm">Select Bill Type</h3>
+                <div class="bill-grid">
+                    <!-- Electricity -->
+                    <label class="bill-card" id="bill-electricity" data-bill-type="electricity">
+                        <input type="radio" name="bill_type" value="electricity" required style="display:none;">
+                        <div class="bill-icon">
+                            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                        </div>
+                        <span>Electricity</span>
+                    </label>
+
+                    <!-- Mobile -->
+                    <label class="bill-card" id="bill-mobile" data-bill-type="mobile">
+                        <input type="radio" name="bill_type" value="mobile" required style="display:none;">
+                        <div class="bill-icon">
+                            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                        </div>
+                        <span>Mobile</span>
+                    </label>
+
+                    <!-- Water -->
+                    <label class="bill-card" id="bill-water" data-bill-type="water">
+                        <input type="radio" name="bill_type" value="water" required style="display:none;">
+                        <div class="bill-icon">
+                            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                        </div>
+                        <span>Water</span>
+                    </label>
+                </div>
+
+                <!-- Electricity Details -->
+                <div class="bill-detail-section" id="details-electricity" style="display: none;">
+                    <h4 class="mb-xs" style="font-size: 15px; font-weight: 500;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2" style="vertical-align: -2px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                        Electricity Details
+                    </h4>
+                    <div class="form-group">
+                        <label class="form-label" for="elec-consumer">Consumer Number</label>
+                        <input type="text" name="consumer_number" id="elec-consumer" class="form-input" placeholder="Enter consumer number" maxlength="20">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="elec-provider">Distribution Company</label>
+                        <select name="provider" id="elec-provider" class="form-select">
+                            <option value="">-- Select Distribution --</option>
+                            {% for p in electricity_providers %}
+                                <option value="{{ p }}">{{ p }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Mobile Details -->
+                <div class="bill-detail-section" id="details-mobile" style="display: none;">
+                    <h4 class="mb-xs" style="font-size: 15px; font-weight: 500;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2" style="vertical-align: -2px;"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                        Mobile Recharge Details
+                    </h4>
+                    <div class="form-group">
+                        <label class="form-label" for="mob-number">Mobile Number</label>
+                        <input type="tel" name="mobile_number" id="mob-number" class="form-input" placeholder="Enter 10-digit mobile number" maxlength="10" pattern="[6-9][0-9]{9}">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="mob-provider">SIM Operator</label>
+                        <select name="provider" id="mob-provider" class="form-select">
+                            <option value="">-- Select Operator --</option>
+                            {% for p in mobile_operators %}
+                                <option value="{{ p }}">{{ p }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Water Details -->
+                <div class="bill-detail-section" id="details-water" style="display: none;">
+                    <h4 class="mb-xs" style="font-size: 15px; font-weight: 500;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2" style="vertical-align: -2px;"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                        Water Bill Details
+                    </h4>
+                    <div class="form-group">
+                        <label class="form-label" for="water-consumer">Consumer Number</label>
+                        <input type="text" name="consumer_number" id="water-consumer" class="form-input" placeholder="Enter consumer number" maxlength="20">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="water-provider">Water Board</label>
+                        <select name="provider" id="water-provider" class="form-select">
+                            <option value="">-- Select Water Board --</option>
+                            {% for p in water_boards %}
+                                <option value="{{ p }}">{{ p }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="bill-amount">Amount (₹)</label>
+                    <input type="number" name="amount" id="bill-amount" class="form-input" placeholder="Enter bill amount" min="1" step="1" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg btn-block" id="bill-submit-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                    Pay Bill
+                </button>
+            </form>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

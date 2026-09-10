@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="welcome-container">
+    <div class="glass-card-static welcome-card fade-in">
+
+        <!-- Bank Card Illustration -->
+        <div class="card-illustration"></div>
+
+        <h1>Smart ATM Banking</h1>
+        <p class="text-muted">Secure, fast &amp; modern banking simulation.<br>Insert your card to begin.</p>
+
+        <form method="POST" action="{{ url_for('login') }}" style="margin-top: 8px;">
+            <div class="form-group">
+                <input type="text" name="account_number" class="form-input" placeholder="Enter Account Number" required
+                       maxlength="12" pattern="[0-9]{12}" style="text-align: center; font-size: 16px; letter-spacing: 2px;">
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="insert-card-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                Insert Card
+            </button>
+        </form>
+
+        <p class="text-small mt-sm">Demo Account: 100000000001</p>
+    </div>
+</div>
+{% endblock %}

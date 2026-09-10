@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="login-container">
+    <div class="glass-card-static login-card fade-in">
+
+        <!-- Bank Logo -->
+        <div class="bank-logo">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+        </div>
+
+        {% if step == 'done' %}
+            <!-- Success -->
+            <div class="success-screen" style="text-align: center;">
+                <div style="width: 64px; height: 64px; border-radius: 50%; background: rgba(39, 174, 96, 0.15); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-sm);">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#27AE60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <h1 style="color: var(--success);">PIN Reset Successful</h1>
+                <p class="subtitle">Your PIN has been updated. You can now log in with your new PIN.</p>
+                <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg mt-md" style="width: 100%;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    Go to Login
+                </a>
+            </div>
+
+        {% elif step == 'reset' %}
+            <!-- Step 3: Set New PIN -->
+            <h1>Set New PIN</h1>
+            <p class="subtitle">Account: {{ account_number }}</p>
+
+            {% if error %}
+                <div class="alert alert-danger">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('forgot_pin') }}">
+                <input type="hidden" name="action" value="reset_pin">
+                <div class="form-group">
+                    <label class="form-label">New PIN</label>
+                    <div class="pin-input-group" id="new-pin-group">
+                        <input type="text" class="pin-digit new-pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" required autofocus autocomplete="off">
+                        <input type="text" class="pin-digit new-pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" required autocomplete="off">
+                        <input type="text" class="pin-digit new-pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" required autocomplete="off">
+                        <input type="text" class="pin-digit new-pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" required autocomplete="off">
+                    </div>
+                    <input type="hidden" name="new_pin" id="new-pin-hidden">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Confirm New PIN</label>
+                    <div class="pin-input-group" id="confirm-pin-group">
+                        <input type="text" class="pin-digit confirm-pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" required autocomplete="off">
+                        <input type="text" class="pin-digit confirm-pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" required autocomplete="off">
+                        <input type="text" class="pin-digit confirm-pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" required autocomplete="off">
+                        <input type="text" class="pin-digit confirm-pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" required autocomplete="off">
+                    </div>
+                    <input type="hidden" name="confirm_pin" id="confirm-pin-hidden">
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg btn-block" id="reset-pin-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    Reset PIN
+                </button>
+            </form>
+
+        {% elif step == 'verify' %}
+            <!-- Step 2: Verify Name -->
+            <h1>Verify Identity</h1>
+            <p class="subtitle">Account: {{ account_number }}</p>
+
+            <div class="alert alert-info" style="margin-top: var(--space-sm);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><circle cx="12" cy="8" r="0.5" fill="currentColor"></circle></svg>
+                Name hint: <strong>{{ name_hint }}</strong>
+            </div>
+
+            {% if error %}
+                <div class="alert alert-danger">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('forgot_pin') }}" style="margin-top: var(--space-sm);">
+                <input type="hidden" name="action" value="verify_name">
+                <div class="form-group">
+                    <label class="form-label">Enter Account Holder's Full Name</label>
+                    <input type="text" name="name" class="form-input" placeholder="e.g. Rahul Sharma" required autofocus autocomplete="off">
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg btn-block">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    Verify &amp; Continue
+                </button>
+            </form>
+
+        {% else %}
+            <!-- Step 1: Enter Account Number -->
+            <h1>Forgot PIN</h1>
+            <p class="subtitle">Enter your account number to reset your PIN.</p>
+
+            {% if error %}
+                <div class="alert alert-danger">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('forgot_pin') }}" style="margin-top: var(--space-sm);">
+                <input type="hidden" name="action" value="find_account">
+                <div class="form-group">
+                    <label class="form-label">Account Number</label>
+                    <input type="text" name="account_number" class="form-input" placeholder="Enter 12-digit account number" required
+                           maxlength="12" pattern="[0-9]{12}" style="text-align: center; font-size: 16px; letter-spacing: 2px;" autofocus>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg btn-block">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    Find Account
+                </button>
+            </form>
+        {% endif %}
+
+        <div class="divider mt-sm"></div>
+        <a href="{{ url_for('index') }}" class="btn btn-ghost btn-sm mt-xs">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            Back to Home
+        </a>
+    </div>
+</div>
+
+<script>
+// PIN digit auto-advance for forgot PIN page
+document.addEventListener('DOMContentLoaded', function() {
+    function setupPinGroup(className, hiddenId) {
+        const digits = document.querySelectorAll('.' + className);
+        if (!digits.length) return;
+
+        digits.forEach((input, index) => {
+            input.addEventListener('input', function() {
+                this.value = this.value.replace(/[^0-9]/g, '');
+                if (this.value && index < digits.length - 1) {
+                    digits[index + 1].focus();
+                }
+                updateHidden();
+            });
+
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Backspace' && !this.value && index > 0) {
+                    digits[index - 1].focus();
+                    digits[index - 1].value = '';
+                    updateHidden();
+                }
+            });
+
+            input.addEventListener('paste', function(e) {
+                e.preventDefault();
+                const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/[^0-9]/g, '');
+                for (let i = 0; i < Math.min(pasted.length, digits.length); i++) {
+                    digits[i].value = pasted[i];
+                }
+                if (pasted.length >= digits.length) {
+                    digits[digits.length - 1].focus();
+                } else {
+                    digits[Math.min(pasted.length, digits.length - 1)].focus();
+                }
+                updateHidden();
+            });
+        });
+
+        function updateHidden() {
+            const hidden = document.getElementById(hiddenId);
+            if (hidden) {
+                hidden.value = Array.from(digits).map(d => d.value).join('');
+            }
+        }
+    }
+
+    setupPinGroup('new-pin-digit', 'new-pin-hidden');
+    setupPinGroup('confirm-pin-digit', 'confirm-pin-hidden');
+
+    // Form submit validation
+    const resetBtn = document.getElementById('reset-pin-btn');
+    if (resetBtn) {
+        resetBtn.closest('form').addEventListener('submit', function(e) {
+            const newPin = document.getElementById('new-pin-hidden');
+            const confirmPin = document.getElementById('confirm-pin-hidden');
+            if (newPin) {
+                const newDigits = document.querySelectorAll('.new-pin-digit');
+                newPin.value = Array.from(newDigits).map(d => d.value).join('');
+            }
+            if (confirmPin) {
+                const confirmDigits = document.querySelectorAll('.confirm-pin-digit');
+                confirmPin.value = Array.from(confirmDigits).map(d => d.value).join('');
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

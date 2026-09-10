@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recent Transactions | Smart ATM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+<div class="main-container">
+    <div class="page-header fade-in">
+        <a href="#" class="back-btn">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </a>
+        <div>
+            <h1>Recent Transactions</h1>
+            <p class="text-muted">Your last 5 transactions</p>
+        </div>
+    </div>
+    <div class="glass-card-static fade-in fade-in-delay-1">
+        <div class="transaction-list">
+            <!-- Transaction 1 - Deposit (credit) -->
+            <div class="transaction-item fade-in fade-in-delay-1">
+                <div class="transaction-info">
+                    <div class="transaction-icon credit">
+                        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+                    </div>
+                    <div class="transaction-details">
+                        <h4>Account Credit</h4>
+                        <span>16 Apr 2026, 10:30 AM</span>
+                    </div>
+                </div>
+                <div class="transaction-amount credit">
+                    +₹10,000.00
+                </div>
+            </div>
+
+            <!-- Transaction 2 - Withdrawal (debit) -->
+            <div class="transaction-item fade-in fade-in-delay-2">
+                <div class="transaction-info">
+                    <div class="transaction-icon debit">
+                        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+                    </div>
+                    <div class="transaction-details">
+                        <h4>ATM Cash Withdrawal</h4>
+                        <span>16 Apr 2026, 09:15 AM</span>
+                    </div>
+                </div>
+                <div class="transaction-amount debit">
+                    -₹3,000.00
+                </div>
+            </div>
+
+            <!-- Transaction 3 - Bill Payment (debit) -->
+            <div class="transaction-item fade-in fade-in-delay-3">
+                <div class="transaction-info">
+                    <div class="transaction-icon debit">
+                        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+                    </div>
+                    <div class="transaction-details">
+                        <h4>Electricity Bill — TATA Power</h4>
+                        <span>15 Apr 2026, 04:22 PM</span>
+                    </div>
+                </div>
+                <div class="transaction-amount debit">
+                    -₹1,500.00
+                </div>
+            </div>
+
+            <!-- Transaction 4 - Transfer (debit) -->
+            <div class="transaction-item fade-in fade-in-delay-4">
+                <div class="transaction-info">
+                    <div class="transaction-icon debit">
+                        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+                    </div>
+                    <div class="transaction-details">
+                        <h4>Transfer to Priya Singh</h4>
+                        <span>15 Apr 2026, 02:10 PM</span>
+                    </div>
+                </div>
+                <div class="transaction-amount debit">
+                    -₹5,000.00
+                </div>
+            </div>
+
+            <!-- Transaction 5 - Withdrawal (debit) -->
+            <div class="transaction-item fade-in fade-in-delay-5">
+                <div class="transaction-info">
+                    <div class="transaction-icon debit">
+                        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+                    </div>
+                    <div class="transaction-details">
+                        <h4>ATM Cash Withdrawal</h4>
+                        <span>14 Apr 2026, 11:45 AM</span>
+                    </div>
+                </div>
+                <div class="transaction-amount debit">
+                    -₹2,000.00
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-md text-center">
+            <a href="#" class="btn btn-outline">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                View Full History
+            </a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

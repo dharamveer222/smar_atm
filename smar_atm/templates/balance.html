@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="main-container">
+    <!-- Page Header -->
+    <div class="page-header fade-in">
+        <a href="{{ url_for('dashboard') }}" class="back-btn">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </a>
+        <h1>Balance Inquiry</h1>
+    </div>
+
+    <!-- Balance Card -->
+    <div class="glass-card-static fade-in fade-in-delay-1">
+        <div class="balance-display">
+            <p class="balance-label">Your Current Balance</p>
+            <div class="balance-amount hidden" id="balance-value">
+                ₹{{ user.balance|format_currency }}
+            </div>
+            <button class="balance-toggle" id="toggle-balance" onclick="toggleBalance()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="eye-icon">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span id="toggle-text">Show Balance</span>
+            </button>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Account Details -->
+        <div style="padding: var(--space-sm) 0;">
+            <div class="flex-between mb-sm">
+                <span class="text-small">Account Holder</span>
+                <span style="font-weight: 500;">{{ user.name }}</span>
+            </div>
+            <div class="flex-between mb-sm">
+                <span class="text-small">Account Number</span>
+                <span style="font-weight: 500;">{{ user.account_number }}</span>
+            </div>
+            <div class="flex-between">
+                <span class="text-small">Account Type</span>
+                <span style="font-weight: 500;">Savings Account</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div style="display: flex; gap: 12px; justify-content: center; margin-top: var(--space-md);" class="fade-in fade-in-delay-2">
+        <a href="{{ url_for('withdraw') }}" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle></svg>
+            Withdraw
+        </a>
+        <a href="{{ url_for('transfer') }}" class="btn btn-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="17" y1="17" x2="7" y2="7"></line><polyline points="7 17 7 7 17 7"></polyline></svg>
+            Transfer
+        </a>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-ghost">Dashboard</a>
+    </div>
+</div>
+{% endblock %}

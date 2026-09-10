@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="main-container">
+    <!-- Page Header -->
+    <div class="page-header fade-in">
+        <a href="{{ url_for('dashboard') }}" class="back-btn">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </a>
+        <div>
+            <h1>Recent Transactions</h1>
+            <p class="text-muted">Your last {{ transactions|length }} transactions</p>
+        </div>
+    </div>
+
+    <div class="glass-card-static fade-in fade-in-delay-1">
+        {% if not transactions %}
+            <div style="text-align: center; padding: var(--space-xl) 0;">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 16px;"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                <h3>No Transactions Yet</h3>
+                <p class="text-muted">Your recent activity will appear here.</p>
+            </div>
+        {% else %}
+            <div class="transaction-list">
+                {% for tx in transactions %}
+                    {% set is_credit = tx.type in ['credit', 'deposit'] %}
+                    {% set type_class = 'credit' if is_credit else 'debit' %}
+                    {% set sign = '+' if is_credit else '-' %}
+                    <div class="transaction-item fade-in fade-in-delay-{{ [loop.index, 6]|min }}">
+                        <div class="transaction-info">
+                            <div class="transaction-icon {{ type_class }}">
+                                {% if is_credit %}
+                                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+                                {% else %}
+                                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+                                {% endif %}
+                            </div>
+                            <div class="transaction-details">
+                                <h4>{{ tx.description }}</h4>
+                                <span>{{ tx.date_time|format_date }}</span>
+                            </div>
+                        </div>
+                        <div class="transaction-amount {{ type_class }}">
+                            {{ sign }}₹{{ tx.amount|format_currency }}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="mt-md text-center">
+            <a href="{{ url_for('history') }}" class="btn btn-outline">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                View Full History
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
